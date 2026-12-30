@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ФУЛ // Кабинет учёта ГРК-01</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bad+Script&family=IBM+Plex+Mono:wght@400;500;600;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <audio id="custom-bgm" src="assets/music.mp3" loop preload="none"></audio>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="ink-grunge" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.11" numOctaves="3" seed="7" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <div id="valentine-toast" class="valentine-toast hidden">
+    <span>★ ПРОТОКОЛ ПРЕДСЕДАТЕЛЯ (D4C) АКТИВИРОВАН — «ВСЕ ПУТИ ВЕДУТ К СТОЛУ ПРЕДСЕДАТЕЛЯ» ★</span>
+  </div>
+
+  <section id="gate-screen" class="gate-screen">
+    <div class="room-bg-layer" aria-hidden="true"></div>
+    <div class="room-vignette" aria-hidden="true"></div>
+
+    <div class="gate-layout">
+      <div id="paper-sheet" class="paper-sheet">
+        <div class="binder-holes" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+
+        <div class="paper-inner">
+          <div class="paper-top-row">
+            <span>ФОРМА 44-Б // ДЕЛО № 01-ГРК</span>
+            <span class="pre-stamp">СЕКРЕТНО • ЭКЗ. 1</span>
+          </div>
+
+          <header class="paper-head">
+            <img src="assets/emblem.png" alt="Герб Ларвинии" class="paper-emblem" onerror="this.style.display='none'">
+            <div class="paper-org">ФЕДЕРАЛЬНОЕ УПРАВЛЕНИЕ ЛАРВИНИИ</div>
+            <h1>ДОПУСК НА РАБОЧЕЕ МЕСТО АРХИВА</h1>
+            <div class="paper-dept">Канцелярия Государственного совета • Резервный комплекс ГРК-01</div>
+          </header>
+
+          <div class="paper-copy">
+            <p>Настоящим бланком удостоверяется личность сотрудника, получающего доступ к терминалу ЛРВ-57, пульту управления ГРК-01, энергощиту яруса -4, лотку донесений, Временному уставу, блокноту и радиопосту «Волна-7».</p>
+            <p>Вынос копий за гермошлюз уровня 0 запрещён чрезвычайным протоколом преемственности.</p>
+          </div>
+
+          <div class="paper-form">
+            <label class="form-line" for="agent-name">
+              <span class="form-key">Заявитель (ФИО):</span>
+              <input id="agent-name" type="text" maxlength="34" autocomplete="off" placeholder="Впишите имя...">
+            </label>
+            <div class="form-static-row">
+              <span>И.о. Президента / Председатель:</span>
+              <strong>А. ВАЛЕНТАЙН</strong>
+            </div>
+            <div class="form-static-row">
+              <span>Категория доступа:</span>
+              <strong id="gate-clearance-label">ДОПУСК «А» / ПРЕЕМСТВЕННОСТЬ</strong>
+            </div>
+          </div>
+
+          <div class="paper-bottom">
+            <div class="sign-block">
+              <div id="live-signature" class="live-signature">&nbsp;</div>
+              <div class="sign-note">Подпись заявителя</div>
+            </div>
+
+            <div id="stamp-dropzone" class="stamp-dropzone" role="button" tabindex="0" aria-label="Поле для печати">
+              <span class="dropzone-label">М. П.<br>МЕСТО ПЕЧАТИ</span>
+              <div id="stamp-imprint" class="stamp-imprint" aria-hidden="true">
+                <svg viewBox="0 0 180 180" width="154" height="154" filter="url(#ink-grunge)">
+                  <defs>
+                    <path id="imprintTop" d="M 27,90 A 63,63 0 1,1 153,90" />
+                    <path id="imprintBot" d="M 153,90 A 63,63 0 1,1 27,90" />
+                  </defs>
+                  <circle cx="90" cy="90" r="81" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="140 3 62 2 110 4" />
+                  <circle cx="90" cy="90" r="73" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="88 2 120 3" />
+                  <circle cx="90" cy="90" r="44" fill="none" stroke="currentColor" stroke-width="1.8" />
+                  <line x1="50" y1="74" x2="130" y2="74" stroke="currentColor" stroke-width="1.2" />
+                  <line x1="50" y1="106" x2="130" y2="106" stroke="currentColor" stroke-width="1.2" />
+                  <text fill="currentColor" font-size="10.5" font-weight="700" letter-spacing="1.7" font-family="IBM Plex Mono, monospace">
+                    <textPath id="stamp-svg-top" href="#imprintTop" startOffset="50%" text-anchor="middle">ФЕДЕРАЛЬНОЕ УПРАВЛЕНИЕ</textPath>
+                  </text>
+                  <text fill="currentColor" font-size="11" font-weight="700" letter-spacing="2.4" font-family="IBM Plex Mono, monospace">
+                    <textPath id="stamp-svg-bot" href="#imprintBot" startOffset="50%" text-anchor="middle">★ ЛАРВИНИЯ ★</textPath>
+                  </text>
+                  <text id="stamp-svg-mid1" x="90" y="88" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="700" letter-spacing="1.5" font-family="IBM Plex Mono, monospace">ДОПУСК</text>
+                  <text id="stamp-svg-mid2" x="90" y="101" text-anchor="middle" fill="currentColor" font-size="10" font-weight="700" letter-spacing="1.2" font-family="IBM Plex Mono, monospace">ГРК-01</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div id="gate-status" class="gate-status">Впишите имя и перетащите печать на поле «М. П.» (или нажмите на него на телефоне).</div>
+        </div>
+      </div>
+
+      <div class="desk-props">
+        <div class="ink-tin" aria-hidden="true">
+          <div class="ink-tin-body">
+            <div class="ink-tin-pad"></div>
+          </div>
+          <div class="prop-caption">ПОДУШКА № 2 • КРАСН.</div>
+        </div>
+
+        <div id="stamp-dock" class="stamp-dock">
+          <div id="draggable-stamp" class="hand-stamp" role="button" tabindex="0" aria-label="Перетащите печать на документ">
+            <svg viewBox="0 0 130 148" width="122" height="138">
+              <defs>
+                <radialGradient id="woodKnob" cx="38%" cy="30%" r="68%">
+                  <stop offset="0%" stop-color="#8b5a34" />
+                  <stop offset="52%" stop-color="#523018" />
+                  <stop offset="100%" stop-color="#211107" />
+                </radialGradient>
+                <linearGradient id="woodStem" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#241308" />
+                  <stop offset="35%" stop-color="#764927" />
+                  <stop offset="70%" stop-color="#472813" />
+                  <stop offset="100%" stop-color="#1c0e05" />
+                </linearGradient>
+                <linearGradient id="brassCollar" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#5c461f" />
+                  <stop offset="28%" stop-color="#c9a85c" />
+                  <stop offset="56%" stop-color="#8a6d33" />
+                  <stop offset="82%" stop-color="#b59247" />
+                  <stop offset="100%" stop-color="#433214" />
+                </linearGradient>
+                <linearGradient id="stampMount" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#3a2515" />
+                  <stop offset="68%" stop-color="#24160c" />
+                  <stop offset="72%" stop-color="#191614" />
+                  <stop offset="100%" stop-color="#4d1212" />
+                </linearGradient>
+              </defs>
+              <ellipse cx="65" cy="138" rx="49" ry="7" fill="rgba(0,0,0,0.48)" />
+              <path d="M 15,104 L 115,104 L 118,128 C 118,134 94,138 65,138 C 36,138 12,134 12,128 Z" fill="url(#stampMount)" stroke="#170f09" stroke-width="1.2" />
+              <ellipse cx="65" cy="104" rx="50" ry="12" fill="#4f331e" stroke="#221309" stroke-width="1.2" />
+              <path d="M 38,87 L 92,87 L 95,101 C 95,106 82,109 65,109 C 48,109 35,106 35,101 Z" fill="url(#brassCollar)" stroke="#2c200d" stroke-width="1" />
+              <ellipse cx="65" cy="87" rx="27" ry="6.5" fill="#9c7c3b" />
+              <path d="M 52,48 C 52,62 46,74 44,86 C 53,90 77,90 86,86 C 84,74 78,62 78,48 Z" fill="url(#woodStem)" />
+              <ellipse cx="65" cy="31" rx="25" ry="23" fill="url(#woodKnob)" stroke="#231207" stroke-width="1.2" />
+              <ellipse cx="56" cy="21" rx="7" ry="4" fill="rgba(255,224,185,0.22)" transform="rotate(-24 56 21)" />
+              <text x="65" y="123" text-anchor="middle" fill="#cdb37a" font-size="8.5" font-weight="700" letter-spacing="1.6" font-family="IBM Plex Mono, monospace">ФУЛ • ГРК-01</text>
+            </svg>
+          </div>
+          <div class="prop-caption">ЗАЖМИТЕ И ПОСТАВЬТЕ НА «М. П.»</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="desk-screen" class="desk-screen hidden">
+    <div id="desk-3d-mount" class="desk-3d-mount"></div>
+
+    <header class="desk-hud-top">
+      <div class="hud-left">
+        <span class="hud-loc">КАБИНЕТ УЧЁТА // УРОВЕНЬ -2 • ГРК-01</span>
+        <span id="desk-user-chip" class="hud-chip">СОТРУДНИК: ---</span>
+        <span id="desk-clock" class="hud-chip">00:00:00</span>
+      </div>
+      <div class="hud-right">
+        <button id="desk-music-btn" type="button" class="hud-btn">МУЗЫКА: ВЫКЛ</button>
+        <button id="desk-lamp-btn" type="button" class="hud-btn">ЛАМПА: ВКЛ</button>
+        <button id="desk-ambient-btn" type="button" class="hud-btn">ГУЛ: ВКЛ</button>
+        <button id="desk-sound-btn" type="button" class="hud-btn">ЗВУК: ВКЛ</button>
+        <button id="desk-exit-btn" type="button" class="hud-btn hud-btn-warn">ВЫХОД</button>
+      </div>
+    </header>
+
+    <div id="desk-hover-prompt" class="desk-hover-prompt">
+      НАЖМИТЕ НА ПРЕДМЕТ НА СТОЛЕ ИЛИ ВЫБЕРИТЕ РАЗДЕЛ ВНИЗУ
+    </div>
+
+    <footer class="desk-hud-bottom">
+      <div class="quick-dock">
+        <button type="button" class="dock-btn" data-open="terminal">[1] ТЕРМИНАЛ</button>
+        <button type="button" class="dock-btn dock-btn-accent" data-open="shelter">[2] УПРАВЛЕНИЕ</button>
+        <button type="button" class="dock-btn" data-open="reactor">[3] РЕАКТОР</button>
+        <button type="button" class="dock-btn" data-open="dispatches">[4] ДОНЕСЕНИЯ</button>
+        <button type="button" class="dock-btn" data-open="charter">[5] УСТАВ</button>
+        <button type="button" class="dock-btn" data-open="notebook">[6] БЛОКНОТ</button>
+        <button type="button" class="dock-btn" data-open="radio">[7] РАДИО</button>
+      </div>
+      <div class="desk-progress">
+        <span>ОМЕГА: <strong id="desk-omega-status">ЗАКРЫТ</strong></span>
+        <span>ЭФИР: <strong id="desk-signals-status">0/5</strong></span>
+        <span>СМЕНЫ: <strong id="desk-reactor-status">0/4</strong></span>
+        <span>ВИЗЫ: <strong id="desk-dispatch-status">0/10</strong></span>
+        <span>БУНКЕР: <strong id="desk-shelter-status">Ц.1</strong></span>
+      </div>
+    </footer>
+  </section>
+
+  <div id="boot-overlay" class="boot-overlay hidden" aria-hidden="true">
+    <div id="boot-log" class="boot-log"></div>
+  </div>
+
+  <div id="terminal-view" class="overlay-view hidden">
+    <div class="crt-hardware">
+      <div class="crt-rivets" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+
+      <div class="crt-monitor">
+        <canvas id="crt-glsl-canvas" class="crt-glsl-canvas" aria-hidden="true"></canvas>
+        <div class="crt-scanlines" aria-hidden="true"></div>
+        <div class="crt-vignette" aria-hidden="true"></div>
+
+        <header class="term-header">
+          <div class="term-id-block">
+            <img src="assets/emblem.png" alt="Герб ФУЛ" class="term-emblem" onerror="this.style.display='none'">
+            <div>
+              <div class="term-sys">LARVINIA-OS v4.5 // ГОСУДАРСТВЕННЫЙ РЕЗЕРВНЫЙ КОМПЛЕКС 01</div>
+              <div class="term-title">ФЕДЕРАЛЬНОЕ УПРАВЛЕНИЕ ЛАРВИНИИ — ТЕРМИНАЛ ЛРВ-57</div>
+            </div>
+          </div>
+
+          <div class="term-user-line">
+            <span id="user-badge" class="user-badge">СЕССИЯ: ---</span>
+            <span id="term-clock" class="term-clock">00:00:00</span>
+          </div>
+        </header>
+
+        <nav class="term-nav" aria-label="Разделы терминала">
+          <button type="button" class="tab-btn active" data-tab="lore">[01] ГОСУДАРСТВО</button>
+          <button type="button" class="tab-btn" data-tab="factions">[02] ФРАКЦИИ (6)</button>
+          <button type="button" class="tab-btn" data-tab="map">[03] 3D-БУНКЕР (ИНТЕРЬЕР)</button>
+          <button type="button" class="tab-btn" data-tab="population">[04] СОСТАВ (320)</button>
+          <button type="button" class="tab-btn" data-tab="ministries">[05] ВЕДОМСТВА</button>
+          <button type="button" class="tab-btn" data-tab="classified">[06] СЕКТОР ОМЕГА</button>
+        </nav>
+
+        <main class="term-viewport">
+          <section id="tab-lore" class="tab-panel active"></section>
+
+          <section id="tab-factions" class="tab-panel">
+            <div class="factions-split">
+              <aside class="term-sidebar">
+                <div class="bar-label">== РЕЕСТР ОБЪЕДИНЕНИЙ [06] ==</div>
+                <div id="faction-nav" class="faction-nav"></div>
+                <div class="sidebar-footnote">Клавиши ↑ / ↓ или нажатие для перебора</div>
+              </aside>
+              <div id="dossier-content" class="term-dossier" tabindex="0"></div>
+            </div>
+          </section>
+
+          <section id="tab-map" class="tab-panel">
+            <div class="map3d-split">
+              <div class="map3d-left">
+                <div class="map3d-toolbar">
+                  <div id="map-floor-btns" class="floor-bar"></div>
+                  <div class="map-view-actions">
+                    <button id="map-inspect-btn" type="button" class="floor-btn">ОСМОТР ВНУТРИ: ВЫКЛ</button>
+                    <button id="map-labels-btn" type="button" class="floor-btn active">ПОДПИСИ: ВКЛ</button>
+                    <button id="map-autorotate-btn" type="button" class="floor-btn active">ВРАЩЕНИЕ: ВКЛ</button>
+                    <button id="map-resetcam-btn" type="button" class="floor-btn">СБРОС</button>
+                  </div>
+                </div>
+
+                <div id="bunker-3d-mount" class="bunker-3d-mount">
+                  <div class="map3d-hud-tl">ГРК-01 // 6 ЯРУСОВ • 24 СЕКТОРА • МЕБЕЛЬ И ПЕРСОНАЛ</div>
+                  <div class="map3d-hud-bl">ДВОЙНОЙ КЛИК ПО КОМНАТЕ ИЛИ «ОСМОТР ВНУТРИ» — ВХОД В ИНТЕРЬЕР</div>
+                </div>
+
+                <div id="map-room-pills" class="map-room-pills"></div>
+              </div>
+
+              <aside id="map-room-dossier" class="map-info-pane"></aside>
+            </div>
+          </section>
+
+          <section id="tab-population" class="tab-panel"></section>
+          <section id="tab-ministries" class="tab-panel"></section>
+          <section id="tab-classified" class="tab-panel"></section>
+        </main>
+
+        <footer class="term-statusline">
+          <span>ШЛЮЗ-01: ЗАКРЫТ</span>
+          <span>ГЛУБИНА: 6 ЯРУСОВ (-104 м)</span>
+          <span>ВНЕШНЯЯ СВЯЗЬ: НЕТ НЕСУЩЕЙ</span>
+          <span>ШТАТ: 320</span>
+        </footer>
+      </div>
+
+      <div class="crt-control-deck">
+        <div class="deck-plate">ТЕРМИНАЛ СВЯЗИ И УЧЁТА • МОД. ЛРВ-57 • GLSL CRT</div>
+        <div class="deck-buttons">
+          <button id="theme-toggle" type="button" class="hw-btn">ЛЮМИНОФОР: ЗЕЛЁНЫЙ</button>
+          <button id="sound-toggle" type="button" class="hw-btn">ДИНАМИК: ВКЛ</button>
+          <button type="button" class="hw-btn hw-btn-back" data-close-view>НАЗАД НА СТОЛ</button>
+          <span class="power-led" title="Питание в норме"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="shelter-view" class="overlay-view hidden">
+    <div class="shelter-shell">
+      <div class="reactor-hardware">
+        <div class="radio-top-strip">
+          <span>ПУЛЬТ УПРАВЛЕНИЯ ГРК-01 // СИМУЛЯТОР ЖИЗНЕОБЕСПЕЧЕНИЯ БУНКЕРА (320 ЧЕЛ.)</span>
+          <button type="button" class="hw-btn hw-btn-back" data-close-view>НАЗАД НА СТОЛ</button>
+        </div>
+        <div id="shelter-mount" class="shelter-mount"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="reactor-view" class="overlay-view hidden">
+    <div class="reactor-shell">
+      <div class="reactor-hardware">
+        <div class="radio-top-strip">
+          <span>ЩИТ ЭНЕРГОУЗЛА ГРК-01 // ЯРУС -4 • ОГРАНИЧИТЕЛЬ СНЯТ (ОПАСНОСТЬ ПЕРЕГРУЗА)</span>
+          <button type="button" class="hw-btn hw-btn-back" data-close-view>НАЗАД НА СТОЛ</button>
+        </div>
+
+        <div id="reactor-scenario-tabs" class="reactor-scenario-tabs"></div>
+
+        <div class="reactor-summary-bar">
+          <div id="reactor-brief" class="reactor-brief"></div>
+          <div class="reactor-meter-box">
+            <div class="reactor-meter-head">
+              <span>НАГРУЗКА: <strong id="reactor-used-val">0</strong> / <strong id="reactor-max-val">100</strong> ЕД. (КРИТ: <strong id="reactor-crit-val">130</strong>)</span>
+              <span id="reactor-status-badge" class="reactor-badge">БАЛАНС</span>
+            </div>
+            <div class="reactor-meter-track">
+              <div id="reactor-bar-fill" class="reactor-bar-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="reactor-hazards-box" class="reactor-hazards-box hidden"></div>
+        <div id="reactor-circuits-grid" class="reactor-circuits-grid"></div>
+
+        <div class="reactor-footer-bar">
+          <div id="reactor-feedback" class="reactor-feedback">Ограничение перегруза снято: превышение по контурам вызывает аварии, а разгон выше критической отметки уничтожит ядро яруса -4.</div>
+          <div class="reactor-footer-actions">
+            <button id="reactor-reset-btn" type="button" class="hw-btn">СБРОС / СНЯТЬ АВАРИИ</button>
+            <button id="reactor-overload-btn" type="button" class="hw-btn hw-btn-danger">РАЗГОН ЯДРА (ВЗРЫВ)</button>
+            <button id="reactor-commit-btn" type="button" class="radio-lock-btn">УТВЕРДИТЬ РЕЖИМ</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="dispatches-view" class="overlay-view hidden">
+    <div class="dispatches-shell">
+      <div class="view-topbar">
+        <span>ЛОТОК СЛУЖЕБНЫХ ДОНЕСЕНИЙ // КАНЦЕЛЯРИЯ ГОССОВЕТА (<span id="dispatch-counter">0/10</span>)</span>
+        <div class="topbar-btn-group">
+          <button id="dispatch-reset-btn" type="button" class="close-paper-btn">[НАЧАТЬ ЗАНОВО]</button>
+          <button type="button" class="close-paper-btn" data-close-view>[НАЗАД НА СТОЛ]</button>
+        </div>
+      </div>
+
+      <div id="dispatch-metrics-bar" class="dispatch-metrics-bar"></div>
+
+      <div class="dispatch-workspace">
+        <div id="dispatch-card-area" class="dispatch-card-area"></div>
+
+        <aside class="dispatch-side">
+          <div class="dispatch-stamps-panel">
+            <div class="dispatch-side-head">РЕЗОЛЮЦИЯ КАНЦЕЛЯРИИ</div>
+            <div class="stamp-action-row">
+              <button id="dispatch-approve-btn" type="button" class="decision-stamp stamp-approve">ОДОБРИТЬ</button>
+              <button id="dispatch-reject-btn" type="button" class="decision-stamp stamp-reject">ОТКЛОНИТЬ</button>
+            </div>
+            <button id="dispatch-next-btn" type="button" class="dispatch-next-btn hidden">СЛЕДУЮЩЕЕ ДОНЕСЕНИЕ →</button>
+            <div id="dispatch-outcome-box" class="dispatch-outcome-box">
+              Изучите запрос ведомства и поставьте визу. Каждое решение меняет баланс комплекса.
+            </div>
+          </div>
+
+          <div class="dispatch-log-wrap">
+            <div class="dispatch-side-head">ЖУРНАЛ ПРИНЯТЫХ РЕШЕНИЙ</div>
+            <div id="dispatch-history-list" class="dispatch-history-list"></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <div id="charter-view" class="overlay-view hidden">
+    <div class="charter-shell">
+      <div class="view-topbar">
+        <span>ПАПКА № 00-У // ВРЕМЕННЫЙ УСТАВ ФЕДЕРАЛЬНОГО УПРАВЛЕНИЯ ЛАРВИНИИ (9 ГЛАВ)</span>
+        <button type="button" class="close-paper-btn" data-close-view>[ЗАКРЫТЬ ПАПКУ]</button>
+      </div>
+      <div class="charter-workspace">
+        <aside id="charter-nav" class="charter-nav"></aside>
+        <article id="charter-page" class="charter-page"></article>
+      </div>
+    </div>
+  </div>
+
+  <div id="notebook-view" class="overlay-view hidden">
+    <div class="notebook-shell">
+      <div class="view-topbar">
+        <span>СЛУЖЕБНЫЙ БЛОКНОТ // ЛИЧНЫЕ ЗАПИСИ СОТРУДНИКА АРХИВА</span>
+        <button type="button" class="close-paper-btn" data-close-view>[ЗАКРЫТЬ БЛОКНОТ]</button>
+      </div>
+      <div class="notebook-spread">
+        <div class="nb-page nb-page-left">
+          <div class="nb-page-head">ОГЛАВЛЕНИЕ ЗАПИСЕЙ</div>
+          <div id="nb-entries-list" class="nb-entries-list"></div>
+          <div class="nb-custom-box">
+            <div class="nb-page-head" style="margin-bottom:8px;">СВОЯ ЗАМЕТКА (СОХРАНЯЕТСЯ)</div>
+            <textarea id="nb-user-note" rows="5" placeholder="Впишите заметку по смене, кодам или РП-событиям..."></textarea>
+            <div class="nb-save-row">
+              <span id="nb-save-hint">Автосохранение в браузере</span>
+            </div>
+          </div>
+        </div>
+        <div class="nb-gutter" aria-hidden="true"></div>
+        <div id="nb-page-right" class="nb-page nb-page-right"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="radio-view" class="overlay-view hidden">
+    <div class="radio-shell">
+      <div class="radio-hardware">
+        <div class="radio-top-strip">
+          <span>ПОСТ РАДИОКОНТРОЛЯ «ВОЛНА-7» // ПРИЁМНИК ВНЕШНЕГО ЭФИРА</span>
+          <button type="button" class="hw-btn hw-btn-back" data-close-view>НАЗАД НА СТОЛ</button>
+        </div>
+
+        <div class="radio-main-grid">
+          <div class="radio-panel-left">
+            <div class="scope-bezel">
+              <canvas id="radio-canvas" width="520" height="175"></canvas>
+              <div class="scope-overlay-info">
+                <span id="radio-freq-readout">95.0 МГц</span>
+                <span id="radio-mod-readout">ФИЛЬТР: 50</span>
+                <span id="radio-strength-readout">СИГНАЛ: 0%</span>
+              </div>
+            </div>
+
+            <div class="radio-controls">
+              <div class="dial-row">
+                <div class="dial-head">
+                  <label for="freq-slider">ЧАСТОТА (88.0 — 108.0 МГц)</label>
+                  <div class="fine-btns">
+                    <button type="button" class="hw-btn" data-step-freq="-0.2">-0.2</button>
+                    <button type="button" class="hw-btn" data-step-freq="0.2">+0.2</button>
+                  </div>
+                </div>
+                <input id="freq-slider" type="range" min="88" max="108" step="0.2" value="95">
+              </div>
+
+              <div class="dial-row">
+                <div class="dial-head">
+                  <label for="mod-slider">ФИЛЬТР МОДУЛЯЦИИ (0 — 100)</label>
+                  <div class="fine-btns">
+                    <button type="button" class="hw-btn" data-step-mod="-2">-2</button>
+                    <button type="button" class="hw-btn" data-step-mod="2">+2</button>
+                  </div>
+                </div>
+                <input id="mod-slider" type="range" min="0" max="100" step="1" value="50">
+              </div>
+
+              <div class="radio-action-row">
+                <button id="radio-lock-btn" type="button" class="radio-lock-btn" disabled>ЗАФИКСИРОВАТЬ СИГНАЛ</button>
+                <div id="radio-hint" class="radio-hint">Проведите ползунок частоты, чтобы поймать несущую, затем подстройте фильтр до 85%+.</div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="radio-log-panel">
+            <div class="radio-log-title">ЖУРНАЛ ПЕРЕХВАТОВ (<span id="radio-found-num">0</span>/5)</div>
+            <div id="radio-log-list" class="radio-log-list"></div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="explosion-overlay" class="explosion-overlay hidden" role="alertdialog" aria-modal="true">
+    <div id="explosion-flash" class="explosion-flash"></div>
+    <div id="explosion-card" class="explosion-card hidden">
+      <div class="exp-tag">АВАРИЙНЫЙ ПРОТОКОЛ ГРК-01 // КОД: ЧЕРНОБЫЛЬ-4</div>
+      <h2>РАЗРУШЕНИЕ ЭНЕРГОУЗЛА ЯРУСА -4</h2>
+      <p id="explosion-reason">Критическая перегрузка реактора вызвала разрыв теплообменника и обрушение нижних ярусов. Связь с терминалом ЛРВ-57 и шлюзом-01 потеряна.</p>
+      <div class="exp-stats">
+        <span>РАДИАЦИЯ В ЯДРЕ: &gt; 420 мЗв/ч</span>
+        <span>СОСТОЯНИЕ ГРК-01: ПОТЕРЯН</span>
+      </div>
+      <button id="explosion-reboot-btn" type="button" class="exp-reboot-btn">
+        [ОТКАТИТЬ ВРЕМЯ — ПРОТОКОЛ «РЕКВИЕМ»]
+      </button>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
